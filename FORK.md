@@ -11,8 +11,8 @@
 
 | 分支 | 用途 | 说明 |
 | --- | --- | --- |
-| `main` | 上游镜像，**不要在这里提交** | 随时可以 fast-forward 到 `upstream/main`，保证「同步上游」永远无冲突 |
-| `fork/notes` | 本文件 + 同步脚本 | 只有文档，不参与上游 PR |
+| `main`（默认分支） | 完整代码 + 本文件 + `evidence/` + `scripts/` | 自足的一份：上游没了也能直接编、直接查。同步上游时 GitHub 会生成一个 merge commit（`merge_type` 为 `merge`） |
+| `fork/notes` | 与 `main` 同内容的历史分支 | 保留着，随时可删 |
 | `fix/*` | 准备提 PR 的补丁 | 从 `upstream/main` 切出，一个议题一个分支 |
 
 ## 怎么同步上游
@@ -83,6 +83,17 @@ OpenClash               dns.enable=true, enhanced-mode=fake-ip, fake-ip-range 19
 1. <https://github.com/nginxui/plugin-dns01/issues/5#issuecomment-7223536359> — 53 端口整体被重定向，权威应答 `AA=0`
 2. <https://github.com/nginxui/plugin-dns01/issues/5#issuecomment-7223953039> — 盒子自身的解析链、临时 TXT 三路对照
 3. <https://github.com/nginxui/plugin-dns01/issues/5#issuecomment-7224107430> — 关掉权威检查后一次签发成功，附原始 `dns01:` 日志
+
+## 上游不在了也不影响使用
+
+这个 fork 是完整克隆（全部提交历史 + 全部代码），不是链接，上游删库也照常可用：
+
+- 代码：`go build ./...` 直接能编；`go.mod` 里的模块路径仍是 `github.com/nginxui/plugin-dns01`，
+  本地编译、`go test ./...` 都不需要上游仓库存在。
+- 文档：本文件 + `evidence/` 里的原始日志，都跟着默认分支走。
+- 快照 tag：`fork-snapshot-2026-11-27`（对上 `v1.0.4` + 本文档）。
+- 要接着自己维护：把 `upstream` 远端删掉或改成自己的镜像，然后直接在 `main` 上提交即可，
+  自动同步脚本在没有上游时会返回 `not behind the upstream`，不会报错。
 
 ## 存档
 
