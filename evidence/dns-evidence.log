@@ -1,0 +1,75 @@
+﻿# DNS evidence capture  host=DESKTOP-VIM5B7I  local=以太网 2=192.168.100.166 gw=192.168.100.1 WLAN=192.168.100.176 gw=192.168.100.1
+# started 2026-11-28T00:37:55.4508800+08:00
+
+## 1. Authoritative nameservers, TXT for the challenge name (UDP/TCP, 3 samples)
+  udp   108.162.195.151         _acme-challenge.huanyv.top NOERROR      38ms  
+  udp   108.162.195.151         _acme-challenge.huanyv.top NOERROR      12ms  
+  tcp   108.162.195.151         _acme-challenge.huanyv.top NOERROR      51ms  
+  udp   162.159.44.151          _acme-challenge.huanyv.top NOERROR       5ms  
+  udp   162.159.44.151          _acme-challenge.huanyv.top NOERROR       5ms  
+  tcp   162.159.44.151          _acme-challenge.huanyv.top NOERROR      14ms  
+  udp   172.64.35.151           _acme-challenge.huanyv.top NOERROR      13ms  
+  udp   172.64.35.151           _acme-challenge.huanyv.top NOERROR       6ms  
+  tcp   172.64.35.151           _acme-challenge.huanyv.top NOERROR      20ms  
+  udp   108.162.192.125         _acme-challenge.huanyv.top NOERROR      12ms  
+  udp   108.162.192.125         _acme-challenge.huanyv.top NOERROR      12ms  
+  tcp   108.162.192.125         _acme-challenge.huanyv.top NOERROR      21ms  
+  udp   172.64.32.125           _acme-challenge.huanyv.top NOERROR       5ms  
+  udp   172.64.32.125           _acme-challenge.huanyv.top NOERROR       5ms  
+  tcp   172.64.32.125           _acme-challenge.huanyv.top NOERROR       8ms  
+  udp   173.245.58.125          _acme-challenge.huanyv.top NOERROR       5ms  
+  udp   173.245.58.125          _acme-challenge.huanyv.top NOERROR       5ms  
+  tcp   173.245.58.125          _acme-challenge.huanyv.top NOERROR      12ms  
+
+## 2. Same question through the recursive resolvers
+  udp   192.168.100.1           _acme-challenge.huanyv.top NOERROR       4ms  
+  tcp   192.168.100.1           _acme-challenge.huanyv.top NOERROR       7ms  
+  udp   192.168.99.1            _acme-challenge.huanyv.top NOERROR       5ms  
+  tcp   192.168.99.1            _acme-challenge.huanyv.top NOERROR       9ms  
+  udp   1.1.1.1                 _acme-challenge.huanyv.top NOERROR       7ms  
+  tcp   1.1.1.1                 _acme-challenge.huanyv.top NOERROR      11ms  
+  udp   8.8.8.8                 _acme-challenge.huanyv.top NOERROR       4ms  
+  tcp   8.8.8.8                 _acme-challenge.huanyv.top NOERROR       8ms  
+
+## 3. Nameserver address resolution through each resolver (the check dials these names, not the IPs)
+  udp   192.168.100.1           coen.ns.cloudflare.com     NOERROR       2ms  A:162.159.44.151
+  udp   192.168.100.1           coen.ns.cloudflare.com     NOERROR       2ms  
+  udp   192.168.100.1           kay.ns.cloudflare.com      NOERROR       2ms  A:173.245.58.125
+  udp   192.168.100.1           kay.ns.cloudflare.com      NOERROR       2ms  
+  udp   192.168.99.1            coen.ns.cloudflare.com     NOERROR       2ms  A:172.64.35.151 | A:162.159.44.151 | A:108.162.195.151
+  udp   192.168.99.1            coen.ns.cloudflare.com     NOERROR       2ms  
+  udp   192.168.99.1            kay.ns.cloudflare.com      NOERROR       2ms  A:173.245.58.125
+  udp   192.168.99.1            kay.ns.cloudflare.com      NOERROR       2ms  
+  udp   1.1.1.1                 coen.ns.cloudflare.com     NOERROR       6ms  A:172.64.35.151 | A:162.159.44.151 | A:108.162.195.151
+  udp   1.1.1.1                 coen.ns.cloudflare.com     NOERROR       9ms  
+  udp   1.1.1.1                 kay.ns.cloudflare.com      NOERROR       2ms  A:173.245.58.125
+  udp   1.1.1.1                 kay.ns.cloudflare.com      NOERROR       2ms  
+  udp   8.8.8.8                 coen.ns.cloudflare.com     NOERROR       2ms  A:172.64.35.151 | A:162.159.44.151 | A:108.162.195.151
+  udp   8.8.8.8                 coen.ns.cloudflare.com     NOERROR       2ms  
+  udp   8.8.8.8                 kay.ns.cloudflare.com      NOERROR       3ms  A:173.245.58.125
+  udp   8.8.8.8                 kay.ns.cloudflare.com      NOERROR       2ms  
+
+## 4. Zone NS set through each resolver
+  udp   192.168.100.1           huanyv.top                 NOERROR     247ms  NS:coen.ns.cloudflare.com. | NS:kay.ns.cloudflare.com.
+  udp   192.168.99.1            huanyv.top                 NOERROR       2ms  NS:coen.ns.cloudflare.com. | NS:kay.ns.cloudflare.com.
+  udp   1.1.1.1                 huanyv.top                 NOERROR      12ms  NS:coen.ns.cloudflare.com. | NS:kay.ns.cloudflare.com.
+  udp   8.8.8.8                 huanyv.top                 NOERROR      12ms  NS:coen.ns.cloudflare.com. | NS:kay.ns.cloudflare.com.
+
+## 5. Interception check: is the answer to a public resolver really the public resolver?
+  udp   1.1.1.1                 no-such-host-365563.huanyv.top NOERROR       5ms  A:10.200.0.10
+  udp   8.8.8.8                 no-such-host-365563.huanyv.top NOERROR       3ms  A:10.200.0.10
+  udp   192.168.100.1           no-such-host-365563.huanyv.top NOERROR       3ms  A:10.200.0.10
+  udp   192.168.99.1            no-such-host-365563.huanyv.top NOERROR       4ms  A:10.200.0.10
+  udp   1.1.1.1                 whoami.cloudflare          NXDOMAIN     57ms  authority=01610c726f6f742d73657276657273036e657400056e73746c640c7665726973
+  udp   8.8.8.8                 whoami.cloudflare          NXDOMAIN      2ms  authority=01610c726f6f742d73657276657273036e657400056e73746c640c7665726973
+
+## 6. Latency spread to the authoritative nameservers (10 UDP samples each)
+  162.159.44.151   ok=10/10 fail=0  min=2 max=4 avg=2
+  172.64.35.151    ok=10/10 fail=0  min=2 max=3 avg=2
+  173.245.58.125   ok=10/10 fail=0  min=2 max=9 avg=3
+  172.64.32.125    ok=10/10 fail=0  min=2 max=6 avg=3
+
+## 7. IPv6 reachability of the authoritative nameservers from this client
+  global IPv6 addresses: none
+
+# finished 2026-11-28T00:37:58.0026087+08:00  elapsed 3s

@@ -84,6 +84,16 @@ OpenClash               dns.enable=true, enhanced-mode=fake-ip, fake-ip-range 19
 2. <https://github.com/nginxui/plugin-dns01/issues/5#issuecomment-7223953039> — 盒子自身的解析链、临时 TXT 三路对照
 3. <https://github.com/nginxui/plugin-dns01/issues/5#issuecomment-7224107430> — 关掉权威检查后一次签发成功，附原始 `dns01:` 日志
 
+## 存档
+
+`evidence/` 目录里是原始材料：
+
+| 文件 | 内容 |
+| --- | --- |
+| `evidence/dns-evidence.log` | 局域网侧 DNS 实测：UDP/TCP、`AA` 位、发往 TEST-NET 的对照查询 |
+| `evidence/issuance-success.txt` | 一次成功签发的 `dns01:` 原始日志、证书信息与对照说明 |
+| `evidence/issue-5-comments.md` | 已发布的三条 issue 评论全文 |
+
 ## 复现与验证（本机已验证）
 
 ```sh
