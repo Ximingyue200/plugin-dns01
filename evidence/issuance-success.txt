@@ -1,0 +1,25 @@
+# 一次成功签发（2026-11-27 17:07-17:09Z，OpenWrt 25.12.5 / nginx-ui 3.0.6 / plugin 1.0.1）
+
+challenge_config: {"disable_authoritative_ns_propagation": true}
+结果: success，EC256，Let's Encrypt YE1/YE2
+证书: /etc/nginx/ssl/huanyv.top_*.huanyv.top_EC256/fullchain.cer
+SAN : DNS:huanyv.top, DNS:*.huanyv.top
+有效期: 2026-11-27 16:12:07Z -> 2027-02-25 16:12:07Z
+nginx-ui 记录: cert id=2, auto_cert=1, renew_at=2027-01-26
+
+## 服务端日志（logread，nginx-ui[7589]）
+
+Sat Nov 28 01:07:59 2026 daemon.info nginx-ui[7589]: 2026-11-27 17:07:59.765	INFO	cert/logger.go:73	AutoCert [Nginx UI] Setting DNS01 challenge provider
+Sat Nov 28 01:08:01 2026 daemon.info nginx-ui[7589]: 2026-11-27 17:08:01.400	INFO	cert/logger.go:73	AutoCert time=2026-11-27T17:08:01.400Z level=INFO msg="dns01: preparing to solve the challenge." domain=*.huanyv.top
+Sat Nov 28 01:08:01 2026 daemon.info nginx-ui[7589]: 2026-11-27 17:08:01.403	INFO	plugin/hostapi.go:71	[plugin:com.nginxui.dns01] dns01: presenting _acme-challenge.huanyv.top. via cloudflare
+Sat Nov 28 01:08:03 2026 daemon.info nginx-ui[7589]: 2026-11-27 17:08:03.762	INFO	cert/logger.go:73	AutoCert time=2026-11-27T17:08:03.762Z level=INFO msg="dns01: trying to solve the challenge." domain=*.huanyv.top
+Sat Nov 28 01:08:03 2026 daemon.info nginx-ui[7589]: 2026-11-27 17:08:03.762	INFO	cert/logger.go:73	AutoCert time=2026-11-27T17:08:03.762Z level=INFO msg="dns01: waiting for record propagation" timeout=2m0s interval=2s domain=*.huanyv.top
+Sat Nov 28 01:08:05 2026 daemon.info nginx-ui[7589]: 2026-11-27 17:08:05.766	INFO	cert/logger.go:73	AutoCert time=2026-11-27T17:08:05.766Z level=WARN msg="dns01: no plugin can check the record propagation and the authoritative check is off, waiting for the propagation instead" provider=cloudflare wait=1m0s
+Sat Nov 28 01:09:14 2026 daemon.info nginx-ui[7589]: 2026-11-27 17:09:14.014	INFO	cert/logger.go:73	AutoCert time=2026-11-27T17:09:14.014Z level=INFO msg="The server validated our request." domain=*.huanyv.top
+Sat Nov 28 01:09:14 2026 daemon.info nginx-ui[7589]: 2026-11-27 17:09:14.014	INFO	cert/logger.go:73	AutoCert time=2026-11-27T17:09:14.014Z level=INFO msg="dns01: cleaning DNS-01 challenge." domain=*.huanyv.top
+Sat Nov 28 01:09:14 2026 daemon.info nginx-ui[7589]: 2026-11-27 17:09:14.016	INFO	plugin/hostapi.go:71	[plugin:com.nginxui.dns01] dns01: cleaning up _acme-challenge.huanyv.top. via cloudflare
+
+## 对照：打开权威检查后重跑没有意义
+
+level=INFO msg="Authorization is already valid; skipping the challenge." domain=*.huanyv.top
+（lego 复用仍在有效期内的授权，solver 与其传播检查被整体跳过；要复现失败路径需要没验证过的标识）

@@ -1,0 +1,36 @@
+# Template only: this file lives under scripts/ so it does not run.
+#
+# To use it:
+#   1. copy it to .github/workflows/sync-upstream.yml on the default branch
+#   2. Actions tab -> sync-upstream -> Enable workflow
+#      (scheduled workflows are disabled in forks until the owner enables them)
+#
+# It keeps `main` a plain mirror of upstream; nothing else is touched.
+
+name: sync-upstream
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge upstream/main
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/nginxui/plugin-dns01.git
+          git fetch upstream main
+          git merge --no-edit upstream/main
+          git push origin main
